@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Kolm3na Sim</title>
+<meta name="description" content="What each simulation implements, its parameters and the sources in the book.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" aria-current="page" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="method.h1">Methodology and sources</h1>
+    <p class="lead" data-i18n="method.lead">What each module implements, its parameters and where it comes from in the book.</p>
+
+    <h2 data-i18n="method.m1.t">1 · Virus on the network (SIR)</h2>
+    <p data-i18n-html="method.m1.p">Model 1.</p>
+    <h2 data-i18n="method.m2.t">2 · Fire on the network (percolation)</h2>
+    <p data-i18n-html="method.m2.p">Model 2.</p>
+    <h2 data-i18n="method.m3.t">3 · Awareness</h2>
+    <p data-i18n-html="method.m3.p">Model 3.</p>
+    <h2 data-i18n="method.m4.t">4 · Network science</h2>
+    <p data-i18n-html="method.m4.p">Model 4.</p>
+
+    <h2 data-i18n="method.src">Primary source</h2>
+    <p data-i18n-html="method.src.p">Source.</p>
+    <h2 data-i18n="method.limits">Limits and honest use</h2>
+    <p data-i18n-html="method.limits.p">Limits.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+<script src="assets/js/i18n.js"></script>
+<script>
+  document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => K3i18n.setLang(b.dataset.lang)));
+  K3i18n.apply();
+</script>
+</body>
+</html>

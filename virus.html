@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virus on the network · Kolm3na Sim</title>
+<meta name="description" content="SIR propagation of ransomware on a corporate network (adapted from Stonedahl & Wilensky 2008).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" aria-current="page" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="virus.h1">Virus on the network</h1>
+    <p class="lead" data-i18n="virus.lead">Each node is a device (computer, server). States: susceptible (S), infected (I), resistant (R).</p>
+
+    <div class="sim">
+      <section class="panel controls" aria-label="Controls">
+        <label for="v-nodes"><span data-i18n="virus.nodes">Nodes</span> <output id="o-nodes">200</output></label>
+        <input type="range" id="v-nodes" min="50" max="500" step="10" value="200">
+
+        <label for="v-topo" data-i18n="virus.topo">Topology</label>
+        <select id="v-topo">
+          <option value="er" data-i18n="topo.er">Erdős–Rényi (random)</option>
+          <option value="ws" data-i18n="topo.ws">Watts–Strogatz (small-world)</option>
+          <option value="ba" data-i18n="topo.ba">Barabási–Albert (scale-free)</option>
+          <option value="grid" data-i18n="topo.grid">Grid (local)</option>
+        </select>
+
+        <div id="wrap-deg">
+          <label for="v-deg"><span data-i18n="virus.avgdeg">Average degree</span> <output id="o-deg">6</output></label>
+          <input type="range" id="v-deg" min="2" max="14" step="1" value="6">
+        </div>
+        <div id="wrap-k" hidden>
+          <label for="v-k"><span data-i18n="virus.k">Neighbours k</span> <output id="o-k">6</output></label>
+          <input type="range" id="v-k" min="2" max="14" step="2" value="6">
+        </div>
+        <div id="wrap-m" hidden>
+          <label for="v-m"><span data-i18n="virus.m">New edges per node m</span> <output id="o-m">3</output></label>
+          <input type="range" id="v-m" min="1" max="8" step="1" value="3">
+        </div>
+
+        <label for="v-initial"><span data-i18n="virus.initial">Initial outbreak</span> <output id="o-initial">5</output></label>
+        <input type="range" id="v-initial" min="1" max="30" step="1" value="5">
+
+        <label for="v-spread"><span data-i18n="virus.spread">Spread chance</span> <output id="o-spread">30%</output></label>
+        <input type="range" id="v-spread" min="0" max="100" step="5" value="30">
+
+        <label for="v-check"><span data-i18n="virus.check">Detection frequency</span> <output id="o-check">50%</output></label>
+        <input type="range" id="v-check" min="0" max="100" step="5" value="50">
+
+        <label for="v-recover"><span data-i18n="virus.recover">Recovery chance</span> <output id="o-recover">50%</output></label>
+        <input type="range" id="v-recover" min="0" max="100" step="5" value="50">
+
+        <label for="v-resist"><span data-i18n="virus.resist">Gain resistance after recovery</span> <output id="o-resist">70%</output></label>
+        <input type="range" id="v-resist" min="0" max="100" step="5" value="70">
+
+        <label for="v-speed"><span data-i18n="ctrl.speed">Speed (steps/frame)</span> <output id="o-speed">1</output></label>
+        <input type="range" id="v-speed" min="1" max="10" step="1" value="1">
+
+        <label for="v-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
+        <input type="range" id="v-seed" min="1" max="999" step="1" value="42">
+
+        <div class="btns">
+          <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
+          <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>
+          <button type="button" class="btn" id="b-reset" data-i18n="btn.reset">Reset</button>
+          <button type="button" class="btn" id="b-csv" data-i18n="btn.csv">Download CSV</button>
+          <button type="button" class="btn" id="b-png" data-i18n="btn.png">Download PNG</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="panel stage">
+          <canvas id="net" width="800" height="600" aria-label="Network"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--s)"></i><span data-i18n="legend.susceptible">Susceptible</span></span>
+            <span><i style="background:var(--i)"></i><span data-i18n="legend.infected">Infected</span></span>
+            <span><i style="background:var(--r)"></i><span data-i18n="legend.resistant">Resistant</span></span>
+          </div>
+        </div>
+        <div class="metrics" id="metrics">
+          <div class="metric"><b id="m-S">0</b><span data-i18n="virus.m.S">Susceptible</span></div>
+          <div class="metric"><b id="m-I">0</b><span data-i18n="virus.m.I">Infected</span></div>
+          <div class="metric"><b id="m-R">0</b><span data-i18n="virus.m.R">Resistant</span></div>
+          <div class="metric"><b id="m-peak">0</b><span data-i18n="virus.m.peak">Peak infected</span></div>
+          <div class="metric"><b id="m-ever">0</b><span data-i18n="virus.m.ever">Ever infected</span></div>
+          <div class="metric"><b id="m-tick">0</b><span data-i18n="virus.m.tick">Tick</span></div>
+        </div>
+        <div class="panel chartbox">
+          <h3 data-i18n="virus.chart">Susceptible / Infected / Resistant over time</h3>
+          <canvas id="chart" width="800" height="350" aria-label="Chart"></canvas>
+        </div>
+        <p class="note" data-i18n-html="virus.note">Source note.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/virus.js"></script>
+</body>
+</html>
