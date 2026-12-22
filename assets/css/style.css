@@ -118,3 +118,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   header.site, nav.main, .langsw { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* escenarios predefinidos (presets) */
+.preset-title { margin: 14px 0 4px; }
+.presets { margin: 0 0 8px; }
+button.btn.preset { font-size: .82rem; padding: 4px 9px; }

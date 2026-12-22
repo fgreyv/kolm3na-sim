@@ -6,6 +6,11 @@
 <title>Network science · Kolm3na Sim</title>
 <meta name="description" content="Network science applied to an organizational network: centrality, clustering, k-core and node removal.">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Network science · Kolm3na Sim">
+<meta property="og:description" content="Network science applied to an organizational network: centrality, clustering, k-core and node removal.">
+<meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
@@ -60,6 +65,13 @@
         <label for="r-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
         <input type="range" id="r-seed" min="1" max="999" step="1" value="42">
 
+        <p class="note preset-title" data-i18n="preset.title">Book scenarios</p>
+        <div class="btns presets" role="group" aria-label="Scenarios">
+          <button type="button" class="btn preset" data-preset="net-ba" data-i18n="preset.net.ba">Scale-free</button>
+          <button type="button" class="btn preset" data-preset="net-er" data-i18n="preset.net.er">Random</button>
+          <button type="button" class="btn preset" data-preset="net-ws" data-i18n="preset.net.ws">Small-world</button>
+          <button type="button" class="btn preset" data-preset="net-grid" data-i18n="preset.net.grid">Grid</button>
+        </div>
         <div class="btns">
           <button type="button" class="btn primary" id="b-generate" data-i18n="btn.generate">New network</button>
           <button type="button" class="btn" id="b-restore" data-i18n="btn.restore">Restore network</button>

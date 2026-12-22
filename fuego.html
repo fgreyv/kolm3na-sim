@@ -6,6 +6,11 @@
 <title>Fire on the network · Kolm3na Sim</title>
 <meta name="description" content="Percolation threshold of device density on a network grid (adapted from Wilensky 1997).">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Fire on the network · Kolm3na Sim">
+<meta property="og:description" content="Percolation threshold of device density on a network grid (adapted from Wilensky 1997).">
+<meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
@@ -45,6 +50,12 @@
         <label for="f-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
         <input type="range" id="f-seed" min="1" max="999" step="1" value="42">
 
+        <p class="note preset-title" data-i18n="preset.title">Book scenarios</p>
+        <div class="btns presets" role="group" aria-label="Scenarios">
+          <button type="button" class="btn preset" data-preset="fire-low" data-i18n="preset.fire.low">Low density (55%)</button>
+          <button type="button" class="btn preset" data-preset="fire-crit" data-i18n="preset.fire.crit">Critical (59%)</button>
+          <button type="button" class="btn preset" data-preset="fire-high" data-i18n="preset.fire.high">High density (70%)</button>
+        </div>
         <div class="btns">
           <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
           <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>

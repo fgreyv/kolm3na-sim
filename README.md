@@ -11,7 +11,7 @@ Sitio publicado: <https://fgreyv.github.io/kolm3na-sim/>
 - **Conciencia** (`awareness.html`) — Difusión de la conciencia en una organización: inconsciente → consciente → bien informado → activista; centros de información (+5), influencia de pares (+1), pérdida sin interacción, centros que se multiplican y caducan (`NON-USAGE-LIMIT`). Origen: *Urban Suite – Awareness* (Felsen y Wilensky, 2007).
 - **Ciencia de redes** (`redes.html`) — Estructura de la red: grado, intermediación (Brandes), cercanía, clustering, k-core, componentes, distancia media. Clic en un nodo para simular su caída y medir la fragmentación.
 
-Cada módulo tiene controles, visualización en canvas, gráfico temporal, métricas, exportación **CSV** y **PNG**, semilla reproducible y selector **EN | ES**.
+Cada módulo tiene controles, visualización en canvas, gráfico temporal, métricas, exportación **CSV** y **PNG**, semilla reproducible, selector **EN | ES** y botones de **escenario** (presets del capítulo 3: detección tardía / sin inmunidad / contagio rápido; densidades 55% / 59% / 70%; campaña única / cultura sostenida; topologías libre de escala / aleatoria / mundo pequeño / malla).
 
 ## Estructura
 
@@ -29,6 +29,7 @@ assets/js/charts.js    gráficos en canvas y exportación CSV/PNG
 assets/js/i18n.js      textos EN/ES (EN por defecto, ?lang=es, localStorage k3-lang)
 assets/js/*.js         lógica de cada página
 tests/                 pruebas unitarias (Node) y de navegador (Playwright)
+.github/               plantillas de issue (mejora, error) y de PR
 ```
 
 Sin dependencias externas, sin llamadas de red y sin datos que salgan del navegador. Scripts solo `'self'`.

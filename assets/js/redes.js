@@ -146,12 +146,21 @@
     K3Charts.downloadCSV("kolm3na-sim-networks-seed" + $("r-seed").value + ".csv", rows);
   }
 
+
+  const PRESETS = { "net-ba": "ba", "net-er": "er", "net-ws": "ws", "net-grid": "grid" };
+  function applyPreset(name) {
+    if (!(name in PRESETS)) return;
+    $("r-topo").value = PRESETS[name];
+    syncOutputs(); build();
+  }
+
   const structural = ["r-topo", "r-n", "r-deg", "r-k", "r-m", "r-seed"];
   document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => {
     syncOutputs();
     if (structural.includes(el.id)) build();
   }));
   $("b-generate").addEventListener("click", build);
+  document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
   $("b-restore").addEventListener("click", () => { build(); setStatus(t("net.status.restored")); });
   $("b-csv").addEventListener("click", csv);
   $("b-png").addEventListener("click", () => K3Charts.downloadPNG($("net"), "kolm3na-sim-networks.png"));

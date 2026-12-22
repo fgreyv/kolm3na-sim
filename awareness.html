@@ -6,6 +6,11 @@
 <title>Awareness · Kolm3na Sim</title>
 <meta name="description" content="Awareness diffusion in an organization: information centers, activists and cultural change (adapted from Felsen & Wilensky 2007).">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Awareness · Kolm3na Sim">
+<meta property="og:description" content="Awareness diffusion in an organization: information centers, activists and cultural change (adapted from Felsen & Wilensky 2007).">
+<meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
@@ -63,6 +68,11 @@
         <label for="a-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">7</output></label>
         <input type="range" id="a-seed" min="1" max="999" step="1" value="7">
 
+        <p class="note preset-title" data-i18n="preset.title">Book scenarios</p>
+        <div class="btns presets" role="group" aria-label="Scenarios">
+          <button type="button" class="btn preset" data-preset="aware-one" data-i18n="preset.aware.one">Single campaign</button>
+          <button type="button" class="btn preset" data-preset="aware-sustained" data-i18n="preset.aware.sustained">Sustained culture</button>
+        </div>
         <div class="btns">
           <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
           <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>

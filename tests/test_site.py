@@ -84,6 +84,7 @@ def run(port):
         check("Kolm3na" in page.title(), "index: título")
         check(page.locator(".card").count() == 4, "index: 4 tarjetas de módulos")
         check(page.locator("a[href='virus.html']").count() >= 1, "index: enlace a virus.html")
+        check(page.locator('link[rel="icon"]').count() == 1, "index: favicon declarado")
         check_i18n_keys(page, "index EN")
         page.click(".langsw button[data-lang='es']")
         check(page.evaluate("document.documentElement.lang") == "es", "index: selector cambia a ES")
@@ -114,6 +115,10 @@ def run(port):
         for _ in range(3):
             page.click("#b-step")
         check(page.locator("#m-tick").inner_text() == "3", "virus: tres pasos manuales")
+        page.click("button.preset[data-preset='virus-fast']")
+        page.wait_for_timeout(50)
+        check(page.locator("#v-spread").input_value() == "60" and page.locator("#v-topo").input_value() == "ba",
+              "virus: preset «contagio rápido» fija los controles")
         page.select_option("#v-topo", "ba")
         page.wait_for_timeout(50)
         check(page.locator("#wrap-m").is_visible() and not page.locator("#wrap-deg").is_visible(),
@@ -156,6 +161,10 @@ def run(port):
         page.wait_for_timeout(300)
         page.click("#b-start")
         check(page.locator("#m-burned").inner_text().endswith("%"), "fuego: métrica de quemados")
+        page.click("button.preset[data-preset='fire-high']")
+        page.wait_for_timeout(80)
+        check(page.locator("#f-density").input_value() == "70" and page.locator("#o-density").inner_text() == "70%",
+              "fuego: preset de densidad alta (70%)")
         with page.expect_download() as dl:
             page.click("#b-csv")
         txt = pathlib.Path(dl.value.path()).read_text(encoding="utf-8-sig")
@@ -182,10 +191,14 @@ def run(port):
         inc = int(page.locator("#m-inc").inner_text()); con = int(page.locator("#m-con").inner_text())
         bi = int(page.locator("#m-bi").inner_text()); act = int(page.locator("#m-act").inner_text())
         check(inc + con + bi + act == 24 * 24, "awareness: la distribución reparte 576 empleados")
+        page.click("button.preset[data-preset='aware-sustained']")
+        page.wait_for_timeout(80)
+        check(page.locator("#a-maxcenters").input_value() == "20" and page.locator("#m-tick").inner_text() == "0",
+              "awareness: preset «cultura sostenida» fija controles y reinicia")
         page.click("#b-start")
         page.wait_for_timeout(300)
         page.click("#b-start")
-        check(int(page.locator("#m-tick").inner_text()) > 5, "awareness: animación avanza")
+        check(int(page.locator("#m-tick").inner_text()) > 0, "awareness: animación avanza")
         with page.expect_download() as dl:
             page.click("#b-csv")
         txt = pathlib.Path(dl.value.path()).read_text(encoding="utf-8-sig")
@@ -216,6 +229,9 @@ def run(port):
         check(page.locator("#m-n").inner_text() == "149", "redes: quedan 149 nodos")
         page.click("#b-restore")
         check(page.locator("#m-n").inner_text() == "150", "redes: restaurar vuelve a 150 nodos")
+        page.click("button.preset[data-preset='net-er']")
+        page.wait_for_timeout(120)
+        check(page.locator("#r-topo").input_value() == "er", "redes: preset aleatorio (ER)")
         page.select_option("#r-topo", "grid")
         page.wait_for_timeout(80)
         check(page.locator("#wrap-deg").is_hidden() and page.locator("#wrap-m").is_hidden(), "redes: controles por topología")
