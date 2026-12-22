@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awareness · Kolm3na Sim</title>
+<meta name="description" content="Awareness diffusion in an organization: information centers, activists and cultural change (adapted from Felsen & Wilensky 2007).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" aria-current="page" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="awareness.h1">Awareness in the organization</h1>
+    <p class="lead" data-i18n="awareness.lead">Employees on a grid with an awareness level.</p>
+
+    <div class="sim">
+      <section class="panel controls" aria-label="Controls">
+        <label for="a-grid"><span data-i18n="awareness.size">Grid size (side)</span> <output id="o-grid">24</output></label>
+        <input type="range" id="a-grid" min="10" max="36" step="1" value="24">
+
+        <label for="a-centers"><span data-i18n="awareness.centers">Initial information centers</span> <output id="o-centers">2</output></label>
+        <input type="range" id="a-centers" min="0" max="8" step="1" value="2">
+
+        <label for="a-use"><span data-i18n="awareness.use">Probability of using a center</span> <output id="o-use">25%</output></label>
+        <input type="range" id="a-use" min="5" max="60" step="5" value="25">
+
+        <label for="a-radius"><span data-i18n="awareness.radius">Center reach (radius)</span> <output id="o-radius">1</output></label>
+        <input type="range" id="a-radius" min="0" max="3" step="1" value="1">
+
+        <label for="a-influence"><span data-i18n="awareness.influence">Peer influence probability</span> <output id="o-influence">60%</output></label>
+        <input type="range" id="a-influence" min="0" max="100" step="5" value="60">
+
+        <label for="a-decay"><span data-i18n="awareness.decay">Decay without interaction (% per tick)</span> <output id="o-decay">20%</output></label>
+        <input type="range" id="a-decay" min="0" max="100" step="5" value="20">
+
+        <label for="a-limit"><span data-i18n="awareness.limit">NON-USAGE-LIMIT (ticks)</span> <output id="o-limit">10</output></label>
+        <input type="range" id="a-limit" min="1" max="30" step="1" value="10">
+
+        <label for="a-maxcenters"><span data-i18n="awareness.maxcenters">Maximum centers</span> <output id="o-maxcenters">12</output></label>
+        <input type="range" id="a-maxcenters" min="1" max="30" step="1" value="12">
+
+        <label for="a-speed"><span data-i18n="ctrl.speed">Speed (steps/frame)</span> <output id="o-speed">1</output></label>
+        <input type="range" id="a-speed" min="1" max="8" step="1" value="1">
+
+        <label for="a-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">7</output></label>
+        <input type="range" id="a-seed" min="1" max="999" step="1" value="7">
+
+        <div class="btns">
+          <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
+          <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>
+          <button type="button" class="btn" id="b-reset" data-i18n="btn.reset">Reset</button>
+          <button type="button" class="btn" id="b-csv" data-i18n="btn.csv">Download CSV</button>
+          <button type="button" class="btn" id="b-png" data-i18n="btn.png">Download PNG</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="panel stage">
+          <canvas id="grid" width="800" height="600" aria-label="Organization grid"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--muted)"></i><span data-i18n="awareness.m.inc">Unaware (≤5)</span></span>
+            <span><i style="background:var(--s)"></i><span data-i18n="awareness.m.con">Aware (≤10)</span></span>
+            <span><i style="background:var(--r)"></i><span data-i18n="awareness.m.bi">Well informed (≤15)</span></span>
+            <span><i style="background:var(--accent)"></i><span data-i18n="awareness.m.act">Activists (&gt;15)</span></span>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="m-avg">0</b><span data-i18n="awareness.m.avg">Average level</span></div>
+          <div class="metric"><b id="m-inc">0</b><span data-i18n="awareness.m.inc">Unaware (≤5)</span></div>
+          <div class="metric"><b id="m-con">0</b><span data-i18n="awareness.m.con">Aware (≤10)</span></div>
+          <div class="metric"><b id="m-bi">0</b><span data-i18n="awareness.m.bi">Well informed (≤15)</span></div>
+          <div class="metric"><b id="m-act">0</b><span data-i18n="awareness.m.act">Activists (&gt;15)</span></div>
+          <div class="metric"><b id="m-centers">0</b><span data-i18n="awareness.m.centers">Active centers</span></div>
+          <div class="metric"><b id="m-tick">0</b><span data-i18n="awareness.m.tick">Tick</span></div>
+        </div>
+        <div class="panel chartbox">
+          <h3 data-i18n="awareness.chart">Average awareness over time</h3>
+          <canvas id="chart" width="800" height="350" aria-label="Chart"></canvas>
+        </div>
+        <p class="note" data-i18n-html="awareness.note">Note.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/awareness.js"></script>
+</body>
+</html>

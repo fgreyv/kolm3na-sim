@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire on the network · Kolm3na Sim</title>
+<meta name="description" content="Percolation threshold of device density on a network grid (adapted from Wilensky 1997).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" aria-current="page" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="fire.h1">Fire on the network</h1>
+    <p class="lead" data-i18n="fire.lead">A grid of cells is a flat network where each cell is a device.</p>
+
+    <div class="sim">
+      <section class="panel controls" aria-label="Controls">
+        <label for="f-grid"><span data-i18n="fire.grid">Grid size (cells per side)</span> <output id="o-grid">60</output></label>
+        <input type="range" id="f-grid" min="20" max="120" step="5" value="60">
+
+        <label for="f-density"><span data-i18n="fire.density">Device density</span> <output id="o-density">59%</output></label>
+        <input type="range" id="f-density" min="30" max="80" step="1" value="59">
+
+        <label for="f-reps"><span data-i18n="fire.sweep.reps">Repetitions per density</span> <output id="o-reps">20</output></label>
+        <input type="range" id="f-reps" min="5" max="60" step="5" value="20">
+
+        <label for="f-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
+        <input type="range" id="f-seed" min="1" max="999" step="1" value="42">
+
+        <div class="btns">
+          <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
+          <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>
+          <button type="button" class="btn" id="b-reset" data-i18n="btn.reset">Reset</button>
+          <button type="button" class="btn" id="b-sweep" data-i18n="btn.sweep">Run sweep</button>
+          <button type="button" class="btn" id="b-csv" data-i18n="btn.csv">Download CSV</button>
+          <button type="button" class="btn" id="b-png" data-i18n="btn.png">Download PNG</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="panel stage">
+          <canvas id="grid" width="800" height="600" aria-label="Grid"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--r)"></i><span data-i18n="fire.m.trees">Devices present</span></span>
+            <span><i style="background:var(--i)"></i><span data-i18n="fire.m.burned">Burned</span></span>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="m-trees">0</b><span data-i18n="fire.m.trees">Devices present</span></div>
+          <div class="metric"><b id="m-burned">0%</b><span data-i18n="fire.m.burnedPct">% of devices burned</span></div>
+          <div class="metric"><b id="m-crit">–</b><span data-i18n="fire.m.crit">Critical density (this sweep)</span></div>
+          <div class="metric"><b id="m-tick">0</b><span data-i18n="virus.m.tick">Tick</span></div>
+        </div>
+        <div class="panel chartbox">
+          <h3 data-i18n="fire.chart">Burned fraction vs. density</h3>
+          <canvas id="chart" width="800" height="350" aria-label="Chart"></canvas>
+        </div>
+        <p class="note" data-i18n-html="fire.note">Note.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/fuego.js"></script>
+</body>
+</html>

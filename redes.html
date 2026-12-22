@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network science · Kolm3na Sim</title>
+<meta name="description" content="Network science applied to an organizational network: centrality, clustering, k-core and node removal.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" aria-current="page" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="net.h1">Network science applied</h1>
+    <p class="lead" data-i18n="net.lead">Generate a corporate network and inspect its structure.</p>
+
+    <div class="sim">
+      <section class="panel controls" aria-label="Controls">
+        <label for="r-topo" data-i18n="net.topo">Topology</label>
+        <select id="r-topo">
+          <option value="ba" data-i18n="topo.ba">Barabási–Albert (scale-free)</option>
+          <option value="er" data-i18n="topo.er">Erdős–Rényi (random)</option>
+          <option value="ws" data-i18n="topo.ws">Watts–Strogatz (small-world)</option>
+          <option value="grid" data-i18n="topo.grid">Grid (local)</option>
+        </select>
+
+        <label for="r-n"><span data-i18n="net.n">Nodes</span> <output id="o-n">150</output></label>
+        <input type="range" id="r-n" min="30" max="400" step="10" value="150">
+
+        <div id="wrap-deg">
+          <label for="r-deg"><span data-i18n="virus.avgdeg">Average degree</span> <output id="o-deg">6</output></label>
+          <input type="range" id="r-deg" min="2" max="14" step="1" value="6">
+        </div>
+        <div id="wrap-k" hidden>
+          <label for="r-k"><span data-i18n="virus.k">Neighbours k</span> <output id="o-k">6</output></label>
+          <input type="range" id="r-k" min="2" max="14" step="2" value="6">
+        </div>
+        <div id="wrap-m">
+          <label for="r-m"><span data-i18n="virus.m">New edges per node m</span> <output id="o-m">3</output></label>
+          <input type="range" id="r-m" min="1" max="8" step="1" value="3">
+        </div>
+
+        <label for="r-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
+        <input type="range" id="r-seed" min="1" max="999" step="1" value="42">
+
+        <div class="btns">
+          <button type="button" class="btn primary" id="b-generate" data-i18n="btn.generate">New network</button>
+          <button type="button" class="btn" id="b-restore" data-i18n="btn.restore">Restore network</button>
+          <button type="button" class="btn" id="b-csv" data-i18n="btn.csv">Download CSV</button>
+          <button type="button" class="btn" id="b-png" data-i18n="btn.png">Download PNG</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="panel stage">
+          <canvas id="net" width="800" height="600" aria-label="Network"></canvas>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="m-n">0</b><span data-i18n="net.m.n">Nodes</span></div>
+          <div class="metric"><b id="m-edges">0</b><span data-i18n="net.m.edges">Edges</span></div>
+          <div class="metric"><b id="m-avgdeg">0</b><span data-i18n="net.m.avgdeg">Average degree</span></div>
+          <div class="metric"><b id="m-comps">0</b><span data-i18n="net.m.comps">Components</span></div>
+          <div class="metric"><b id="m-largest">0%</b><span data-i18n="net.m.largest">Largest component</span></div>
+          <div class="metric"><b id="m-path">–</b><span data-i18n="net.m.path">Average path length</span></div>
+          <div class="metric"><b id="m-cluster">0</b><span data-i18n="net.m.cluster">Mean clustering</span></div>
+          <div class="metric"><b id="m-kcore">0</b><span data-i18n="net.m.kcore">Max k-core</span></div>
+          <div class="metric"><b id="m-bet">–</b><span data-i18n="net.m.between">Top betweenness</span></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="net.table">Top nodes by betweenness centrality</h3>
+          <div style="overflow-x:auto">
+            <table class="data" id="tbl">
+              <thead><tr>
+                <th data-i18n="net.th.node">Node</th><th data-i18n="net.th.deg">Degree</th>
+                <th data-i18n="net.th.bet">Betweenness</th><th data-i18n="net.th.close">Closeness</th>
+                <th data-i18n="net.th.clus">Clustering</th><th data-i18n="net.th.core">k-core</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note" data-i18n-html="net.note">Note.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/redes.js"></script>
+</body>
+</html>

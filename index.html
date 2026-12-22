@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolm3na Sim · Simulations of the Kolm3na Model</title>
+<meta name="description" content="Interactive simulations of the Kolm3na Model: MABS, digital twins and network science applied to cybersecurity (chapter 3 of Más Carbono, Menos Silicio).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="home.h1">Simulations of the Kolm3na Model</h1>
+    <p class="lead" data-i18n-html="home.lead">Interactive models from chapter 3 of <em>Más Carbono, Menos Silicio</em>: multi-agent based simulation (MABS), digital twins and network science applied to cybersecurity.</p>
+
+    <h2 data-i18n="home.modules">Modules</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag" data-i18n="card.virus.tag">Model 1 · MABS</span>
+        <h3 data-i18n="card.virus.t">Virus on the network</h3>
+        <p data-i18n-html="card.virus.d">SIR propagation of ransomware on a corporate network: topology, late detection, recovery and resistance. Adapted from Stonedahl &amp; Wilensky (2008).</p>
+        <a class="go" href="virus.html" data-i18n="card.open">Open simulation →</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-i18n="card.fire.tag">Model 2 · Percolation</span>
+        <h3 data-i18n="card.fire.t">Fire on the network</h3>
+        <p data-i18n-html="card.fire.d">How connection density drives propagation: the critical threshold near 59% and why segmentation matters. Adapted from Wilensky (1997).</p>
+        <a class="go" href="fuego.html" data-i18n="card.open">Open simulation →</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-i18n="card.aware.tag">Model 3 · Culture</span>
+        <h3 data-i18n="card.aware.t">Awareness</h3>
+        <p data-i18n-html="card.aware.d">Awareness diffusion in an organization: unaware → aware → well informed → activist, information centers that multiply and expire. Adapted from Felsen &amp; Wilensky (2007).</p>
+        <a class="go" href="awareness.html" data-i18n="card.open">Open simulation →</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-i18n="card.net.tag">Model 4 · Networks</span>
+        <h3 data-i18n="card.net.t">Network science</h3>
+        <p data-i18n-html="card.net.d">Structure of the corporate network: degree, betweenness, closeness, clustering, k-core and what happens when a node falls.</p>
+        <a class="go" href="redes.html" data-i18n="card.open">Open simulation →</a>
+      </article>
+    </div>
+
+    <h2 data-i18n="home.about">Where do these models come from?</h2>
+    <p data-i18n-html="home.about.p">All four modules are adaptations of classic NetLogo models reinterpreted in chapter 3 (<em>Complexity sciences</em>) of <em>Más Carbono, Menos Silicio. Cuaderno uno: Modelo Kolm3na</em>. They are for education and reflection; they do not produce predictions.</p>
+    <p class="note"><span data-i18n="home.also">Companion sites:</span>
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/">Más Carbono, Menos Silicio</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/">Atlas K</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+<script src="assets/js/i18n.js"></script>
+<script>
+  document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => K3i18n.setLang(b.dataset.lang)));
+  K3i18n.apply();
+</script>
+</body>
+</html>
