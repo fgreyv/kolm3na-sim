@@ -6,6 +6,11 @@
 <title>Virus on the network · Kolm3na Sim</title>
 <meta name="description" content="SIR propagation of ransomware on a corporate network (adapted from Stonedahl & Wilensky 2008).">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Virus on the network · Kolm3na Sim">
+<meta property="og:description" content="SIR propagation of ransomware on a corporate network (adapted from Stonedahl & Wilensky 2008).">
+<meta property="og:type" content="website">
 </head>
 <body>
 <header class="site">
@@ -78,6 +83,12 @@
         <label for="v-seed"><span data-i18n="ctrl.seed">Seed</span> <output id="o-seed">42</output></label>
         <input type="range" id="v-seed" min="1" max="999" step="1" value="42">
 
+        <p class="note preset-title" data-i18n="preset.title">Book scenarios</p>
+        <div class="btns presets" role="group" aria-label="Scenarios">
+          <button type="button" class="btn preset" data-preset="virus-late" data-i18n="preset.virus.late">Late detection</button>
+          <button type="button" class="btn preset" data-preset="virus-noimm" data-i18n="preset.virus.noimm">Without immunity</button>
+          <button type="button" class="btn preset" data-preset="virus-fast" data-i18n="preset.virus.fast">Fast spread</button>
+        </div>
         <div class="btns">
           <button type="button" class="btn primary" id="b-start" data-i18n="btn.start">Start</button>
           <button type="button" class="btn" id="b-step" data-i18n="btn.step">Step</button>

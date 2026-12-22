@@ -145,6 +145,18 @@
     K3Charts.downloadCSV("kolm3na-sim-virus-seed" + $("v-seed").value + ".csv", rows);
   }
 
+
+  const PRESETS = {
+    "virus-late": { "v-topo": "ba", "v-nodes": "200", "v-m": "3", "v-initial": "5", "v-spread": "35", "v-check": "15", "v-recover": "50", "v-resist": "70" },
+    "virus-noimm": { "v-topo": "er", "v-nodes": "200", "v-deg": "6", "v-initial": "5", "v-spread": "30", "v-check": "50", "v-recover": "70", "v-resist": "0" },
+    "virus-fast": { "v-topo": "ba", "v-nodes": "200", "v-m": "3", "v-initial": "5", "v-spread": "60", "v-check": "25", "v-recover": "40", "v-resist": "70" }
+  };
+  function applyPreset(name) {
+    const set = PRESETS[name]; if (!set) return;
+    Object.entries(set).forEach(([id, v]) => { $(id).value = v; });
+    syncOutputs(); reset();
+  }
+
   // wiring
   const structural = ["v-nodes", "v-topo", "v-deg", "v-k", "v-m", "v-initial", "v-seed"];
   document.querySelectorAll("input, select").forEach(el => {
@@ -156,6 +168,7 @@
   $("b-start").addEventListener("click", () => { if (running) stop(); else start(); });
   $("b-step").addEventListener("click", step);
   $("b-reset").addEventListener("click", reset);
+  document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
   $("b-csv").addEventListener("click", csv);
   $("b-png").addEventListener("click", () => K3Charts.downloadPNG($("net"), "kolm3na-sim-virus.png"));
   document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => K3i18n.setLang(b.dataset.lang)));

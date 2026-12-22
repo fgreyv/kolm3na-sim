@@ -135,10 +135,19 @@
     K3Charts.downloadCSV("kolm3na-sim-fire-sweep-seed" + $("f-seed").value + ".csv", rows);
   }
 
+
+  const PRESETS = { "fire-low": "55", "fire-crit": "59", "fire-high": "70" };
+  function applyPreset(name) {
+    if (!(name in PRESETS)) return;
+    $("f-density").value = PRESETS[name];
+    syncOutputs(); reset();
+  }
+
   document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => { syncOutputs(); reset(); }));
   $("b-start").addEventListener("click", () => { if (running) stop(); else start(); });
   $("b-step").addEventListener("click", () => { stop(); if (stepOnce()) { draw(); updateMetrics(); } });
   $("b-reset").addEventListener("click", reset);
+  document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
   $("b-sweep").addEventListener("click", runSweep);
   $("b-csv").addEventListener("click", csv);
   $("b-png").addEventListener("click", () => K3Charts.downloadPNG($("grid"), "kolm3na-sim-fire.png"));

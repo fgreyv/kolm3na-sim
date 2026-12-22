@@ -105,6 +105,17 @@
     K3Charts.downloadCSV("kolm3na-sim-awareness-seed" + $("a-seed").value + ".csv", rows);
   }
 
+
+  const PRESETS = {
+    "aware-one": { "a-centers": "1", "a-use": "25", "a-radius": "1", "a-influence": "50", "a-decay": "30", "a-limit": "10", "a-maxcenters": "8" },
+    "aware-sustained": { "a-centers": "3", "a-use": "40", "a-radius": "2", "a-influence": "70", "a-decay": "10", "a-limit": "20", "a-maxcenters": "20" }
+  };
+  function applyPreset(name) {
+    const set = PRESETS[name]; if (!set) return;
+    Object.entries(set).forEach(([id, v]) => { $(id).value = v; });
+    syncOutputs(); reset();
+  }
+
   const structural = ["a-grid", "a-centers", "a-seed"];
   document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => {
     syncOutputs();
@@ -113,6 +124,7 @@
   $("b-start").addEventListener("click", () => { if (running) stop(); else start(); });
   $("b-step").addEventListener("click", step);
   $("b-reset").addEventListener("click", reset);
+  document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
   $("b-csv").addEventListener("click", csv);
   $("b-png").addEventListener("click", () => K3Charts.downloadPNG($("grid"), "kolm3na-sim-awareness.png"));
   document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => K3i18n.setLang(b.dataset.lang)));
