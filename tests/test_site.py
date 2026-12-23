@@ -82,7 +82,7 @@ def run(port):
         ctx, page = new_page(browser, errors)
         page.goto(base + "/index.html")
         check("Kolm3na" in page.title(), "index: título")
-        check(page.locator(".card").count() == 4, "index: 4 tarjetas de módulos")
+        check(page.locator(".card").count() == 5, "index: 5 tarjetas de módulos")
         check(page.locator("a[href='virus.html']").count() >= 1, "index: enlace a virus.html")
         check(page.locator('link[rel="icon"]').count() == 1, "index: favicon declarado")
         check_i18n_keys(page, "index EN")
@@ -245,6 +245,47 @@ def run(port):
         no_hscroll(page, "redes")
         page.wait_for_timeout(100)
         check(not errors, "redes: 0 errores de consola " + str(errors[:2]))
+        ctx.close()
+
+        # ---------- gemelo digital ----------
+        errors = []
+        ctx, page = new_page(browser, errors)
+        page.goto(base + "/gemelo.html")
+        check(page.locator("#b-csv").is_disabled() and page.locator("#b-json").is_disabled(),
+              "gemelo: exportaciones deshabilitadas antes de correr")
+        check("Run scenarios" in page.locator("#status").inner_text(), "gemelo: estado inicial pide correr")
+        page.click("#b-run")
+        page.wait_for_function("() => document.querySelectorAll('#twin-table tbody tr').length === 5", timeout=60000)
+        check(page.locator("#twin-table tbody tr").count() == 5, "gemelo: tabla con 5 escenarios")
+        check(not page.locator("#b-csv").is_disabled(), "gemelo: exportaciones habilitadas tras correr")
+        st = page.locator("#status").inner_text()
+        check("done" in st, f"gemelo: estado de término ({st})")
+        first = page.locator("#twin-table tbody tr").first.inner_text()
+        check("Baseline" in first, "gemelo: primera fila es la línea base")
+        page.set_viewport_size({"width": 1280, "height": 900})
+        colors_n = page.evaluate("""() => {
+          const cv = document.getElementById('chart'); const d = cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+          const s = new Set(); for (let i=0;i<d.length;i+=4*53) s.add(d[i]+','+d[i+1]+','+d[i+2]);
+          return s.size;
+        }""")
+        check(colors_n > 5, f"gemelo: gráfico de barras dibujado ({colors_n} colores)")
+        with page.expect_download() as dl:
+            page.click("#b-csv")
+        txt = pathlib.Path(dl.value.path()).read_text(encoding="utf-8-sig")
+        check(txt.splitlines()[0].startswith("scenario;ever_infected_pct"), "gemelo: CSV con encabezado")
+        check(len(txt.splitlines()) == 6, "gemelo: CSV con 5 escenarios")
+        with page.expect_download() as dl2:
+            page.click("#b-json")
+        js = pathlib.Path(dl2.value.path()).read_text(encoding="utf-8")
+        check('"profile"' in js and '"results"' in js and '"seeds"' in js, "gemelo: JSON con perfil, resultados y semillas")
+        page.click(".langsw button[data-lang='es']")
+        check("Gemelo digital" in page.locator("h1").inner_text(), "gemelo: h1 en español")
+        check("Línea base" in page.locator("#twin-table tbody tr").first.inner_text(),
+              "gemelo: tabla se retraduce al cambiar idioma")
+        check_i18n_keys(page, "gemelo ES")
+        no_hscroll(page, "gemelo")
+        page.wait_for_timeout(100)
+        check(not errors, "gemelo: 0 errores de consola " + str(errors[:2]))
         ctx.close()
 
         browser.close()

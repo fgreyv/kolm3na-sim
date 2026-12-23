@@ -10,6 +10,7 @@ Sitio publicado: <https://fgreyv.github.io/kolm3na-sim/>
 - **Incendio en la red** (`fuego.html`) — Percolación de sitio en una malla de dispositivos: umbral crítico de densidad (~59%) con barrido y curva de fracción quemada. Origen: *Fire* (Wilensky, 1997).
 - **Conciencia** (`awareness.html`) — Difusión de la conciencia en una organización: inconsciente → consciente → bien informado → activista; centros de información (+5), influencia de pares (+1), pérdida sin interacción, centros que se multiplican y caducan (`NON-USAGE-LIMIT`). Origen: *Urban Suite – Awareness* (Felsen y Wilensky, 2007).
 - **Ciencia de redes** (`redes.html`) — Estructura de la red: grado, intermediación (Brandes), cercanía, clustering, k-core, componentes, distancia media. Clic en un nodo para simular su caída y medir la fragmentación.
+- **Gemelo digital** (`gemelo.html`) — Perfil de organización (nodos, topología, segmentación, madurez de conciencia, semilla base) y 5 escenarios comparados contra la línea base: segmentar +40, campaña sostenida, parche/resistencia y caída del nodo crítico; tabla con tasas de virus, incendio, conciencia y red, gráfico de barras, exportación CSV y JSON reproducible. Cierra el issue #3.
 
 Cada módulo tiene controles, visualización en canvas, gráfico temporal, métricas, exportación **CSV** y **PNG**, semilla reproducible, selector **EN | ES** y botones de **escenario** (presets del capítulo 3: detección tardía / sin inmunidad / contagio rápido; densidades 55% / 59% / 70%; campaña única / cultura sostenida; topologías libre de escala / aleatoria / mundo pequeño / malla).
 
@@ -21,6 +22,7 @@ virus.html             modelo 1
 fuego.html             modelo 2
 awareness.html         modelo 3
 redes.html             modelo 4
+gemelo.html            modelo 5: gemelo digital (perfil + escenarios)
 metodologia.html       qué implementa cada módulo, parámetros y fuentes
 404.html               página de error de Pages
 assets/css/style.css   estilos (tema claro/oscuro automático)
@@ -52,7 +54,7 @@ PLAYWRIGHT_BROWSERS_PATH=/home/hermes/.cache/ms-playwright \
   python3 tests/test_site.py
 ```
 
-Las pruebas de navegador levantan un servidor local, abren cada página en EN y ES, verifican las claves de idioma, 0 errores de consola, ausencia de scroll horizontal en móvil (375 px), pasos manuales, animación, barrido de percolación (umbral informado entre 55% y 65%), descargas CSV/PNG y la caída de un nodo en la red.
+Las pruebas de navegador levantan un servidor local, abren cada página en EN y ES, verifican las claves de idioma, 0 errores de consola, ausencia de scroll horizontal en móvil (375 px), pasos manuales, animación, barrido de percolación (umbral informado entre 55% y 65%), descargas CSV/PNG, la caída de un nodo en la red y los 5 escenarios del gemelo digital (tabla, gráfico, CSV, JSON).
 
 ## Metodología, límites y licencia
 

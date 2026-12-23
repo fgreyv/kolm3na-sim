@@ -141,3 +141,23 @@ test("awareness: los centros sin uso caducan y los niveles no pasan del tope", (
   for (let i = 0; i < st2.n; i++) if (st2.level[i] > mx) mx = st2.level[i];
   assert.ok(mx <= 20);
 });
+
+test("gemelo digital: determinismo, agregación y sentido de las palancas", () => {
+  const profile = { nodes: 80, topo: "ba", avgDeg: 6, segmentation: 0, maturity: 1, seed: 5, reps: 6 };
+  const a = K.twin.runAll(profile);
+  const c = K.twin.runAll(profile);
+  assert.deepEqual(a, c);
+  assert.equal(a.length, 5);
+  const byId = Object.fromEntries(a.map(r => [r.id, r]));
+  assert.deepEqual(Object.keys(byId).sort(), ["baseline", "campaign", "knockout", "patch", "segment"]);
+  assert.deepEqual(K.twin.run(profile, K.twin.scenarios[0], 6), byId.baseline);
+  assert.ok(byId.campaign.avg > byId.baseline.avg + 1, "campaña debe subir la conciencia media");
+  assert.ok(byId.segment.burned <= byId.baseline.burned, "segmentar no debe empeorar el incendio");
+  assert.ok(byId.patch.ever <= byId.baseline.ever, "parche no debe empeorar la tasa de ataque");
+  assert.ok(byId.knockout.largestPct <= byId.baseline.largestPct + 1e-9, "caída no debe agrandar la mayor componente");
+  for (const r of a) {
+    assert.ok(r.ever >= 0 && r.ever <= 100);
+    assert.ok(r.burned >= 0 && r.burned <= 100);
+    assert.ok(r.largestPct > 0 && r.largestPct <= 100);
+  }
+});
