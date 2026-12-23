@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital twin · Kolm3na Sim</title>
+<meta name="description" content="Organization profile and intervention scenarios over the four Kolm3na models: segmentation, awareness campaign, patch and loss of the critical node.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Digital twin · Kolm3na Sim">
+<meta property="og:description" content="Organization profile and intervention scenarios over the four Kolm3na models.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kolm3na <span>Sim</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="virus.html" data-i18n="nav.virus">Virus</a>
+      <a href="fuego.html" data-i18n="nav.fire">Fire</a>
+      <a href="awareness.html" data-i18n="nav.awareness">Awareness</a>
+      <a href="redes.html" data-i18n="nav.networks">Networks</a>
+      <a href="gemelo.html" aria-current="page" data-i18n="nav.twin">Digital twin</a>
+      <a href="metodologia.html" data-i18n="nav.method">Methodology</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="twin.h1">Digital twin: organization scenarios</h1>
+    <p class="lead" data-i18n="twin.lead">Profile an organization and run the four models as intervention scenarios.</p>
+
+    <div class="sim">
+      <section class="panel controls" aria-label="Controls">
+        <label for="g-nodes"><span data-i18n="twin.nodes">Devices (nodes)</span> <output id="o-nodes">150</output></label>
+        <input type="range" id="g-nodes" min="60" max="300" step="10" value="150">
+
+        <label for="g-topo" data-i18n="twin.topo">Network topology</label>
+        <select id="g-topo">
+          <option value="ba" data-i18n="topo.ba">Barabási–Albert (scale-free)</option>
+          <option value="er" data-i18n="topo.er">Erdős–Rényi (random)</option>
+          <option value="ws" data-i18n="topo.ws">Watts–Strogatz (small-world)</option>
+          <option value="grid" data-i18n="topo.grid">Grid (local)</option>
+        </select>
+
+        <div id="wrap-deg">
+          <label for="g-deg"><span data-i18n="twin.avgdeg">Average degree</span> <output id="o-deg">6</output></label>
+          <input type="range" id="g-deg" min="4" max="10" step="1" value="6">
+        </div>
+
+        <label for="g-seg"><span data-i18n="twin.segmentation">Segmentation (edge thinning, %)</span> <output id="o-seg">0%</output></label>
+        <input type="range" id="g-seg" min="0" max="100" step="5" value="0">
+
+        <label for="g-maturity"><span data-i18n="twin.maturity">Initial awareness maturity (0–5)</span> <output id="o-maturity">1</output></label>
+        <input type="range" id="g-maturity" min="0" max="5" step="1" value="1">
+
+        <label for="g-reps"><span data-i18n="twin.reps">Repetitions per scenario</span> <output id="o-reps">20</output></label>
+        <input type="range" id="g-reps" min="5" max="40" step="5" value="20">
+
+        <label for="g-seed"><span data-i18n="twin.seed">Base seed</span> <output id="o-seed">42</output></label>
+        <input type="range" id="g-seed" min="1" max="999" step="1" value="42">
+
+        <div class="btns">
+          <button type="button" class="btn primary" id="b-run" data-i18n="btn.run">Run scenarios</button>
+          <button type="button" class="btn" id="b-csv" disabled data-i18n="btn.csv">Download CSV</button>
+          <button type="button" class="btn" id="b-json" disabled data-i18n="twin.json">Download profile JSON</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="panel chartbox">
+          <h3 data-i18n="twin.chart.title">Attack rate: % ever infected by scenario</h3>
+          <canvas id="chart" width="800" height="350" aria-label="Chart"></canvas>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="twin.table.title">Scenario results (means over repetitions)</h3>
+          <div style="overflow-x:auto">
+            <table class="data" id="twin-table">
+              <thead><tr>
+                <th data-i18n="twin.th.scenario">Scenario</th>
+                <th data-i18n="twin.th.ever">Virus: % ever infected</th>
+                <th data-i18n="twin.th.peak">Virus: peak infected %</th>
+                <th data-i18n="twin.th.burned">Fire: % burned</th>
+                <th data-i18n="twin.th.avg">Awareness: average</th>
+                <th data-i18n="twin.th.act">Activists %</th>
+                <th data-i18n="twin.th.largest">Largest component %</th>
+                <th data-i18n="twin.th.path">Avg path length</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note" data-i18n-html="twin.note">Note.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2025–2026 Freddy V. Grey · <span data-i18n="footer.license">Text and code: CC BY-NC-SA 4.0</span> ·
+      <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/" data-i18n="footer.book">Book</a> ·
+      <a href="https://fgreyv.github.io/kolm3na-atlas/" data-i18n="footer.atlas">Atlas K</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/gemelo.js"></script>
+</body>
+</html>

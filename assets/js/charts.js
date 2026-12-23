@@ -105,6 +105,37 @@
     return Math.ceil(v / p * 2) / 2 * p;
   }
 
+
+  function barChart(canvas, opts) {
+    const { ctx, w, h, c } = prep(canvas);
+    ctx.clearRect(0, 0, w, h);
+    const labels = opts.labels, values = opts.values;
+    const pad = { l: 46, r: 14, t: 22, b: 34 };
+    const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const yMax = niceCeil(opts.yMax != null ? opts.yMax : Math.max(1, ...values));
+    ctx.strokeStyle = c.line; ctx.fillStyle = c.muted; ctx.lineWidth = 1;
+    ctx.font = "11px system-ui, sans-serif";
+    for (let k = 0; k <= 4; k++) {
+      const v = (yMax * k) / 4, y = pad.t + ph - (ph * v) / yMax;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(fmt(v, yMax), pad.l - 6, y);
+    }
+    const n = values.length, gap = pw / n, bw = Math.max(8, gap * 0.6);
+    values.forEach((v, i) => {
+      const x = pad.l + i * gap + (gap - bw) / 2;
+      const y = pad.t + ph - (ph * v) / yMax;
+      ctx.fillStyle = opts.color || c.text;
+      ctx.globalAlpha = i === (opts.highlight == null ? -1 : opts.highlight) ? 1 : 0.75;
+      ctx.fillRect(x, y, bw, pad.t + ph - y);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = c.text; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(fmt(v), x + bw / 2, y - 3);
+      ctx.fillStyle = c.muted; ctx.textBaseline = "top";
+      ctx.fillText(labels[i] || "", x + bw / 2, h - pad.b + 6);
+    });
+  }
+
   function downloadPNG(canvas, filename) {
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
@@ -124,5 +155,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 3000);
   }
 
-  root.K3Charts = { lineChart, downloadPNG, downloadCSV, prep, colors };
+  root.K3Charts = { lineChart, barChart, downloadPNG, downloadCSV, prep, colors };
 })(window);

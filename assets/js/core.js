@@ -311,7 +311,7 @@
   function newAwarenessState(opts, rnd) {
     const cols = opts.cols, rows = opts.rows, n = cols * rows;
     const level = new Float64Array(n);
-    for (let i = 0; i < n; i++) level[i] = rnd() * 3; // 0..3 puntos al inicio
+    for (let i = 0; i < n; i++) level[i] = rnd() * (opts.initialMax == null ? 3 : opts.initialMax); // 0..initialMax puntos al inicio
     const cells = new Map(); // cell index -> {nonUse}
     const centers = [];
     const initialCenters = Math.min(opts.initialCenters, n);
@@ -398,11 +398,101 @@
     return m;
   }
 
+  /* ---------- modelo 5: gemelo digital (escenarios sobre los 4 modelos) ---------- */
+  const TWIN_SCENARIOS = [
+    { id: "baseline" },
+    { id: "segment", segmentationBoost: 40 },
+    { id: "campaign", awareness: true, maturityBoost: 2 },
+    { id: "patch", patch: true },
+    { id: "knockout", knockout: true }
+  ];
+  const TWIN_AWARENESS_BASE = { pUseCenter: 0.25, centerRadius: 1, pInfluence: 0.6, pDecay: 0.2, nonUsageLimit: 10, maxCenters: 12, maxLevel: 20 };
+  const TWIN_AWARENESS_CAMPAIGN = { pUseCenter: 0.4, centerRadius: 2, pInfluence: 0.7, pDecay: 0.1, nonUsageLimit: 20, maxCenters: 20, maxLevel: 20 };
+
+  function twinGraph(profile, seg, rnd) {
+    const n = profile.nodes;
+    if (profile.topo === "grid") {
+      const side = Math.max(6, Math.round(Math.sqrt(n)));
+      return generateGrid(side, side, Math.max(0.2, 0.9 * (1 - seg / 200)), rnd);
+    }
+    let g;
+    if (profile.topo === "er") g = generateER(n, profile.avgDeg, rnd);
+    else if (profile.topo === "ws") g = generateWS(n, 6, 0.1, rnd);
+    else g = generateBA(n, 3, rnd);
+    if (seg > 0) {
+      const keep = 1 - seg / 200;
+      const adj = Array.from({ length: g.n }, () => []);
+      for (let u = 0; u < g.n; u++) for (const v of g.adj[u]) if (v > u && rnd() < keep) addEdge(adj, u, v);
+      g = { n: g.n, adj, type: g.type };
+    }
+    return g;
+  }
+
+  function twinScenario(profile, scenario, reps) {
+    const seg = Math.max(0, Math.min(100, profile.segmentation + (scenario.segmentationBoost || 0)));
+    const maturity = Math.max(0, Math.min(5, profile.maturity + (scenario.maturityBoost || 0)));
+    const side = Math.max(6, Math.round(Math.sqrt(profile.nodes)));
+    const gridDensity = Math.max(0.2, 0.8 * (1 - seg / 200));
+    const acc = { ever: 0, peak: 0, burned: 0, avg: 0, activists: 0, largestPct: 0, pathSum: 0, pathN: 0 };
+    for (let r = 0; r < reps; r++) {
+      const seed = profile.seed * 1000 + r * 7 + 1;
+      const g = twinGraph(profile, seg, rng(seed));
+      let target = g.adj;
+      if (scenario.knockout && g.n > 2) {
+        const bet = betweenness(g.adj);
+        let best = 0;
+        for (let i = 1; i < g.n; i++) if (bet[i] > bet[best]) best = i;
+        target = removeNode(g.adj, best).adj;
+      }
+      const c2 = components(target);
+      acc.largestPct += target.length ? (100 * c2[0].length) / target.length : 0;
+      const ap = avgPathLength(target);
+      if (isFinite(ap)) { acc.pathSum += ap; acc.pathN++; }
+      // virus
+      const pV = { pSpread: 0.2, pCheck: 0.5, pRecover: scenario.patch ? 0.7 : 0.5, pResist: scenario.patch ? 0.95 : 0.7 };
+      const v = newVirusState(g, Math.max(1, Math.round(g.n * 0.03)), rng(seed + 1));
+      const rv = rng(seed + 2);
+      for (let t = 0; t < 50; t++) {
+        if (v.history[v.history.length - 1].I === 0) break;
+        virusStep(v, pV, rv);
+      }
+      acc.ever += (100 * v.everInfected) / g.n;
+      acc.peak += (100 * v.peak) / g.n;
+      // incendio (malla propia del tamaño del perfil)
+      acc.burned += 100 * fireRun(side, side, gridDensity, rng(seed + 3)).fraction;
+      // conciencia
+      const aOpts = {
+        cols: side, rows: side,
+        initialCenters: scenario.awareness ? 3 : Math.max(1, Math.floor(maturity / 2)),
+        initialMax: scenario.awareness ? maturity + 1 : Math.max(1, maturity)
+      };
+      const st = newAwarenessState(aOpts, rng(seed + 4));
+      const pa = Object.assign({}, scenario.awareness ? TWIN_AWARENESS_CAMPAIGN : TWIN_AWARENESS_BASE);
+      const ra = rng(seed + 5);
+      for (let t = 0; t < 40; t++) awarenessStep(st, pa, ra);
+      const m = awarenessMetrics(st);
+      acc.avg += m.avg;
+      acc.activists += (100 * m.act) / st.n;
+    }
+    return {
+      id: scenario.id,
+      ever: acc.ever / reps, peak: acc.peak / reps, burned: acc.burned / reps,
+      avg: acc.avg / reps, activists: acc.activists / reps,
+      largestPct: acc.largestPct / reps, path: acc.pathN ? acc.pathSum / acc.pathN : NaN
+    };
+  }
+
+  function twinRunAll(profile) {
+    const reps = Math.max(1, Math.min(60, profile.reps || 20));
+    return TWIN_SCENARIOS.map(s => twinScenario(profile, s, reps));
+  }
+
   root.K3 = {
     rng, generateER, generateWS, generateBA, generateGrid,
     components, bfsDistances, betweenness, closeness, clustering, kcore, avgPathLength, removeNode,
     newVirusState, virusStep, virusCounts,
     fireRun, fireSweep,
-    newAwarenessState, awarenessStep, awarenessMetrics
+    newAwarenessState, awarenessStep, awarenessMetrics,
+    twin: { scenarios: TWIN_SCENARIOS, run: twinScenario, runAll: twinRunAll }
   };
 })(typeof window !== "undefined" ? window : globalThis);
